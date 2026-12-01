@@ -22,7 +22,7 @@ machines, run attacks from Kali, and document what gets detected.
 
 #Progress
 - [x] Stage 1: Install VirtualBox, create GitHub repo
-- [ ] Stage 2: Wazuh server
+- [x] Stage 2: Wazuh server
 - [ ] Stage 3: Windows agent
 - [ ] Stage 4: Generate and find events
 - [ ] Stage 5: Add Kali and attack
