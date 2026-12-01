@@ -16,11 +16,10 @@
 - Logged into the Wazuh dashboard at https://192.168.56.10
 
 #Problems and fixes
-- **"Invalid settings detected" warning in VirtualBox:** (write what it turned out to be, or "minor warning, VM started fine")
-- **Mouse cursor disappeared inside the VM:** the VM had captured it. Pressed Right Ctrl (the Host Key) to release it.
-- **clocksource "Long readout interval" messages on the console:** harmless kernel warnings from VirtualBox, ignored.
-- **Host-only adapter had no IPv4 address:** the default config told every Ethernet adapter to use DHCP, and there is no DHCP server on the host-only network. Fixed by adding a separate config file with a static IP.
-- **Browser "connection is not private" warning:** expected, Wazuh uses a self-signed certificate. Safe to proceed on an isolated lab network.
+- "Invalid settings detected" warning in VirtualBox:(write what it turned out to be, or "minor warning, VM started fine")
+- clocksource "Long readout interval" messages on the console:harmless kernel warnings from VirtualBox, ignored.
+- Host-only adapter had no IPv4 address:** the default config told every Ethernet adapter to use DHCP, and there is no DHCP server on the host-only network. Fixed by adding a separate config file with a static IP.
+- Browser "connection is not private" warning:** expected, Wazuh uses a self-signed certificate. Safe to proceed on an isolated lab network.
 
 #Still to do
 - Confirm the static IP survives a reboot
