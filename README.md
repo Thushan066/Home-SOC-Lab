@@ -26,3 +26,12 @@ machines, run attacks from Kali, and document what gets detected.
 - [x] Stage 3: Windows agent
 - [x] Stage 4: Generate and find events
 - [ ] Stage 5: Add Kali and attack
+
+#Write-ups
+- [Setup log](setup-log.md)
+- [Stage 4: first detections](stage4-first-detections.md)
+
+#Evidence
+Wazuh flagged adding a new user to the Administrators group at level 12 (high severity).
+
+![User created and Administrators group change](Screenshots/04-user-created-admin-change.png)
