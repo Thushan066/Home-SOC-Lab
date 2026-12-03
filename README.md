@@ -1,4 +1,5 @@
 # Home SOC Lab
+**Thushan Miuranga (Undergraduate Student)**
 
 A home Security Operations Center lab I'm building to learn
 detection, log analysis and incident response.
