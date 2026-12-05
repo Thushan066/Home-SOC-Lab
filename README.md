@@ -1,37 +1,35 @@
 # Home SOC Lab
 
-**Thushan Miuranga (Undergraduate Student)**
+A self-built Security Operations Center lab using Wazuh (SIEM),
+a monitored Windows endpoint, and Kali Linux as an attacker, to
+practice detection engineering and incident analysis.
 
-A home Security Operations Center lab I'm building to learn detection, log analysis and incident response.
+## What this demonstrates
+- Deployed and configured a SIEM (Wazuh) from scratch
+- Onboarded a Windows endpoint and analyzed its security events
+- Ran real attacks (port scanning, RDP brute-force) and compared
+  how they appear in logs vs a harmless local mistake
+- Found and documented a genuine detection gap: Wazuh's default
+  ruleset did not flag 5 failed RDP logins in 3 minutes as a
+  brute-force pattern
 
-## Goal
-Build a small SOC using Wazuh (SIEM), monitor a Windows endpoint, run attacks from Kali, and document what gets detected.
+## Architecture
+![Network diagram](Screenshots/00-network-diagram.png)
 
-## Hardware
-- Intel i9 13th gen, 32 GB RAM, RTX 4070 Super
-- 1 TB SSD (VMs), 1 TB HDD (ISOs and backups)
-- Host: Windows 11, hypervisor: VirtualBox
+## Key finding (the headline result)
+The same Windows event ID (4625) looks identical at the rule level
+whether it's a typo at the keyboard or a remote attacker — only the
+`ipAddress` and `workstationName` fields tell them apart. See
+[Stage 5 write-up](docs/stage5-rdp-bruteforce.md) for the full
+comparison.
 
-## Lab network
-| Machine | IP | Status |
-|---|---|---|
-| Wazuh server | 192.168.56.10 | Running |
-| Windows 11 victim | 192.168.56.20 | Running, Wazuh agent active |
-| Kali attacker | 192.168.56.50 | Running |
+## Lab details
+[hardware, network table — what you already have]
 
-## Progress
-- [x] Stage 1: Install VirtualBox, create GitHub repo
-- [x] Stage 2: Wazuh server
-- [x] Stage 3: Windows agent
-- [x] Stage 4: Generate and find events
-- [x] Stage 5: Add Kali and attack
+## Build log and write-ups
+- [Setup log](docs/setup-log.md) — day-by-day build notes
+- [Stage 4: first detections](docs/stage4-first-detections.md)
+- [Stage 5: RDP attack from Kali](docs/stage5-rdp-bruteforce.md)
 
-## Write-ups
-- [Setup log](setup-log.md)
-- [Stage 4: first detections](stage4-first-detections.md)
-- [Stage 5: RDP attack from Kali](stage5-rdp-bruteforce.md)
-
-## Evidence
-Wazuh flagged adding a new user to the Administrators group at level 12 (high severity).
-
-![User created and Administrators group change](Screenshots/04-user-created-admin-change.png)
+## Tools used
+Wazuh 4.14, VirtualBox, Windows 11, Kali Linux, Nmap, xfreerdp3
