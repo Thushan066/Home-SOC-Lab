@@ -27,7 +27,7 @@ comparison.
 [hardware, network table — what you already have]
 
 ## Build log and write-ups
-- [Setup log](docs/setup-log.md) — day-by-day build notes
+- [Setup log](setup-log.md) — day-by-day build notes
 - [Stage 4: first detections](docs/stage4-first-detections.md)
 - [Stage 5: RDP attack from Kali](docs/stage5-rdp-bruteforce.md)
 
