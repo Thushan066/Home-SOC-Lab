@@ -34,4 +34,4 @@ Build a small SOC using Wazuh (SIEM), monitor a Windows endpoint, run attacks fr
 ## Evidence
 Wazuh flagged adding a new user to the Administrators group at level 12 (high severity).
 
-![User created and Administrators group change](Screenshots/04-user-created-admin-change.png.png)
+![User created and Administrators group change](Screenshots/04-user-created-admin-change.png)
