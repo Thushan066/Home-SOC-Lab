@@ -58,7 +58,6 @@
 - Checked for a brute-force/correlation rule with `rule.groups: authentication_failed` over 24 hours: 7 hits total, all level 5, no correlation rule fired
 
 ### Problems and fixes
-- **Typed `ncmli` instead of `nmcli`:** command not found, fixed the typo.
 - **Nmap scan produced no Wazuh alert:** a silently-filtered port scan leaves nothing in the Windows Security log, so a host-based agent has nothing to report.
 - **RDP port 3389 stayed filtered after enabling RDP:** the host-only network was classified as Public in Windows, so the Remote Desktop firewall rule didn't apply. Fixed by setting the network profile to Private.
 - **`xfreerdp /cert-ignore` failed with "Unexpected keyword":** this build of FreeRDP uses `xfreerdp3` with `/cert:ignore` syntax instead.
