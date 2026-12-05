@@ -42,11 +42,11 @@ Ran 5 failed login attempts over about 3 minutes with wrong passwords, then 1 su
 
 ## Correlation rule check
 Searched `rule.groups: authentication_failed` over 24 hours: 7 hits total, all level 5 (my 5 RDP failures plus 2 unrelated PAM/syslog failures on the Wazuh server itself). No brute-force or multiple-failure correlation rule fired for 5 attempts in under 3 minutes.
-![Events showing all authentication_failed hits over 24 hours, all level 5](Screenshots/14-correlation-check.png)
+![Events showing all authentication_failed hits over 24 hours, all level 5]
 
 ## Proof of successful access
 The RDP session reaching the Windows desktop, confirming the attack chain completed end to end.
-![Kali RDP session showing the Windows 11 desktop](Screenshots/15-rdp-session-redacted.png)
+![Kali RDP session showing the Windows 11 desktop](Screenshots/14-rdp-session-redacted.png)
 
 ## Lessons
 - Failed vs successful RDP logins use different Windows logon types (3 vs 10), even though the rule description and level for the failures were identical to a harmless local mistake. The `ipAddress` and `workstationName` fields are what actually distinguish an attack from a mistake, not the rule description.
