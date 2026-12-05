@@ -26,7 +26,7 @@ machines, run attacks from Kali, and document what gets detected.
 - [x] Stage 2: Wazuh server
 - [x] Stage 3: Windows agent
 - [x] Stage 4: Generate and find events
-- [ ] Stage 5: Add Kali and attack
+- [x] Stage 5: Add Kali and attack
 
 #Write-ups
 - [Setup log](setup-log.md)
